@@ -2,6 +2,11 @@
 
 Cambios visibles para consumidores de la CFE API. Fechas en horario de México.
 
+## 2026-12-01
+
+### Cambiado
+- **`total_a_pagar` acepta `.00`, `$`, comas y espacios.** Un total entero como `"11103.00"` o `"$11,103"` se envía a CFE como `"11103"`; antes CFE lo rechazaba con `400 total_format`. Un total con centavos (`"1722.80"`) sigue respondiendo `total_format`, porque CFE redondea sin regla fija y la API no adivina el entero.
+
 ## 2026-11-07
 
 ### Corregido

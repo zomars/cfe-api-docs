@@ -38,7 +38,7 @@ Códigos por status:
   - `name_mismatch` / `total_mismatch` — CFE rechazó el enrolamiento porque el `nombre` (razón social) o el `total_a_pagar` no coinciden con su registro; el mensaje trae el texto de CFE. Si el recibo trae Adeudo Anterior, envía el TOTAL A PAGAR menos ese adeudo, sin descontar el Pago Parcial; CFE arrastra centavos entre recibos, así que si tu resultado tiene centavos y falla, prueba el entero anterior y el siguiente. Espera 10 minutos antes de reintentar el mismo RPU: CFE rechaza sin mensaje un reintento inmediato
   - `rpu_not_found` — CFE rechazó el enrolamiento porque el RPU no existe en su registro; verifica el RPU contra el recibo
   - `service_cancelled` — CFE rechazó el enrolamiento porque el servicio está dado de baja; ese RPU ya no tiene contrato vigente
-  - `total_format` — CFE rechazó el formato de `total_a_pagar`; envíalo como entero sin decimales, sin `$`, comas ni espacios (p. ej. `"1234"`)
+  - `total_format` — CFE rechazó el formato de `total_a_pagar`: trae centavos (p. ej. `"1722.80"`); envía el entero. Un total entero con `$`, comas, espacios o `.00` (p. ej. `"$1,234.00"`) se acepta y se envía a CFE como `"1234"`
   - `enroll_no_response` — CFE tardó alrededor de un minuto en responder el alta y regresó el formulario sin agregar el servicio ni dar motivo. Le pasa siempre a los mismos RPU, así que reintentar no ayuda; verifica RPU, nombre y total contra el recibo vigente y, si persiste, escríbenos con el `request_id`. Esta respuesta tarda ~1 minuto. No se cobra
   - `enroll_rejected` — CFE rechazó el enrolamiento sin causa clasificable (el mensaje trae el texto de CFE si lo hubo). Si CFE no dio motivo y acabas de recibir `total_mismatch` para ese RPU, espera 10 minutos antes de reintentar
 - `401`:
