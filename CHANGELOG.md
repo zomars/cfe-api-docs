@@ -7,6 +7,11 @@ Cambios visibles para consumidores de la CFE API. Fechas en horario de México.
 ### Cambiado
 - **`total_a_pagar` acepta `.00`, `$`, comas y espacios.** Un total entero como `"11103.00"` o `"$11,103"` se envía a CFE como `"11103"`; antes CFE lo rechazaba con `400 total_format`. Un total con centavos (`"1722.80"`) sigue respondiendo `total_format`, porque CFE redondea sin regla fija y la API no adivina el entero.
 
+## 2026-11-28
+
+### Corregido
+- **502 `unavailable` al consultar un RPU nuevo.** Del 8 al 28 de noviembre, las consultas que tenían que enrolar un servicio nuevo respondían `502 unavailable`. Cuando las cuentas de CFE del servicio están llenas, la API quita el servicio menos usado antes de enrolar el nuevo; ese servicio ya no estaba en la cuenta (CFE lo había movido a otra), así que la baja fallaba siempre y bloqueaba todas las altas. Las consultas de RPUs ya enrolados y las servidas de caché no se vieron afectadas. Ahora, si el servicio a quitar ya no está, la API lo da por quitado y continúa con el alta. No se cobraron los 502.
+
 ## 2026-11-07
 
 ### Corregido
