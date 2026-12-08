@@ -7,7 +7,8 @@ async function consulta(rpu, nombre, { provider, totalAPagar } = {}) {
   const body = { rpu, nombre };
   if (provider) body.provider = provider;
   // total_a_pagar (monto actual a pagar, sin decimales) es requerido cuando el
-  // proveedor efectivo es "micfe": CFE valida rpu + nombre (razón social) + total.
+  // recibo no está en caché: desde el 2026-10-11 toda consulta va por "micfe" y
+  // CFE valida rpu + nombre (razón social) + total.
   if (totalAPagar) body.total_a_pagar = totalAPagar;
   const r = await fetch(`${API}/api/v1/consulta`, {
     method: "POST",
@@ -26,7 +27,7 @@ async function balance() {
 }
 
 (async () => {
-  const result = await consulta("123456789012", "JUAN PEREZ");
+  const result = await consulta("123456789012", "JUAN PEREZ", { totalAPagar: "1234" });
   const { data } = result;
   console.log(`Tarifa: ${data.tarifa}  Anual: ${data.annual_kwh} kWh`);
   console.log(`Hilos: ${data.hilos ?? "no disponible"}`);

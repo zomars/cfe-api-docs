@@ -11,9 +11,9 @@ import (
 
 const api = "https://cfe-api.fly.dev"
 
-// provider and totalAPagar are optional (pass ""). total_a_pagar (monto actual a
-// pagar, sin decimales) es requerido cuando el proveedor efectivo es "micfe":
-// CFE valida rpu + nombre (razón social) + total.
+// provider is optional (pass ""). total_a_pagar (monto actual a pagar, sin
+// decimales) es requerido cuando el recibo no está en caché: desde el 2026-10-11
+// toda consulta va por "micfe" y CFE valida rpu + nombre (razón social) + total.
 func consulta(rpu, nombre, provider, totalAPagar string) (map[string]any, error) {
 	payload := map[string]string{"rpu": rpu, "nombre": nombre}
 	if provider != "" {
@@ -42,7 +42,7 @@ func consulta(rpu, nombre, provider, totalAPagar string) (map[string]any, error)
 }
 
 func main() {
-	result, err := consulta("123456789012", "JUAN PEREZ", "", "")
+	result, err := consulta("123456789012", "JUAN PEREZ", "", "1234")
 	if err != nil {
 		panic(err)
 	}
