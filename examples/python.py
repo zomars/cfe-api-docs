@@ -15,7 +15,8 @@ def consulta(rpu: str, nombre: str, provider: str | None = None,
     if provider:
         body["provider"] = provider
     # total_a_pagar (monto actual a pagar, sin decimales) es requerido cuando el
-    # proveedor efectivo es "micfe": CFE valida rpu + nombre (razón social) + total.
+    # recibo no está en caché: desde el 2026-10-11 toda consulta va por "micfe" y
+    # CFE valida rpu + nombre (razón social) + total.
     if total_a_pagar:
         body["total_a_pagar"] = total_a_pagar
     r = requests.post(
@@ -35,7 +36,7 @@ def balance() -> dict:
 
 
 if __name__ == "__main__":
-    result = consulta("123456789012", "JUAN PEREZ")
+    result = consulta("123456789012", "JUAN PEREZ", total_a_pagar="1234")
     data = result["data"]
     print(f"Tarifa: {data['tarifa']}  Anual: {data['annual_kwh']} kWh")
     print(f"Hilos: {data.get('hilos') or 'no disponible'}")
